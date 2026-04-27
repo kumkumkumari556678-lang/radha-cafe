@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}Radha Cafe — Fresh Coffee, Cozy Vibes{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-bg"></div>          <!-- layered gradient background  -->
+  <div class="hero-pattern"></div>     <!-- subtle dot-grid pattern      -->
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">✦ Mumbai's Most Beloved Chai Corner ✦</span>
+
+    <h1 class="hero-title">
+      Welcome to<br><em>Radha Cafe</em>
+    </h1>
+
+    <p class="hero-tagline">Fresh Coffee, Cozy Vibes</p>
+
+    <p class="hero-sub">
+      Hand-crafted brews inspired by India's rich coffee heritage —<br>
+      served in a space that feels like home.
+    </p>
+
+    <div class="hero-buttons">
+      <!-- "Shop Now" goes to /order as required -->
+      <a href="{{ url_for('order') }}"   class="btn btn-primary">Shop Now ☕</a>
+      <a href="{{ url_for('booking') }}" class="btn btn-ghost">Reserve a Table</a>
+    </div>
+
+    <!-- Quick stat pills -->
+    <div class="hero-stats">
+      <div class="hstat"><strong>12+</strong><span>Brew Styles</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><strong>5★</strong><span>Avg Rating</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><strong>Est.</strong><span>2009</span></div>
+    </div>
+  </div>
+
+  <!-- Decorative animated cup on the right -->
+  <div class="hero-visual">
+    <div class="steam st1"></div>
+    <div class="steam st2"></div>
+    <div class="steam st3"></div>
+    <div class="hero-cup">☕</div>
+    <div class="hero-ring r1"></div>
+    <div class="hero-ring r2"></div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SCROLLING TICKER STRIP
+     ============================================================ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>☕ Masala Latte</span><span aria-hidden>·</span>
+    <span>🍵 Masala Chai</span><span aria-hidden>·</span>
+    <span>🧊 Cold Brew</span><span aria-hidden>·</span>
+    <span>🫧 Saffron Cappuccino</span><span aria-hidden>·</span>
+    <span>🍫 Dark Mocha</span><span aria-hidden>·</span>
+    <span>🌿 Tulsi Green Tea</span><span aria-hidden>·</span>
+    <!-- Duplicate for seamless loop -->
+    <span>☕ Masala Latte</span><span aria-hidden>·</span>
+    <span>🍵 Masala Chai</span><span aria-hidden>·</span>
+    <span>🧊 Cold Brew</span><span aria-hidden>·</span>
+    <span>🫧 Saffron Cappuccino</span><span aria-hidden>·</span>
+    <span>🍫 Dark Mocha</span><span aria-hidden>·</span>
+    <span>🌿 Tulsi Green Tea</span><span aria-hidden>·</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     POPULAR PRODUCTS
+     ============================================================ -->
+<section class="section bg-cream">
+  <div class="container">
+
+    <div class="sec-head">
+      <span class="sec-label">Our Menu</span>
+      <h2 class="sec-title">Popular <em>Picks</em></h2>
+      <p class="sec-sub">From classic chai to inventive cold brews — a cup for every mood.</p>
+    </div>
+
+    <!-- Grid of product cards — loop over menu_items from app.py -->
+    <div class="products-grid">
+      {% for item in menu_items %}
+      <div class="product-card">
+        <!-- Big emoji acts as the "image" (no external dependencies) -->
+        <div class="product-img-wrap">
+          <span class="product-emoji">{{ item.emoji }}</span>
+          <span class="product-badge">{{ item.badge }}</span>
+        </div>
+        <div class="product-body">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.desc }}</p>
+          <div class="product-foot">
+            <span class="product-price">{{ item.price }}</span>
+            <!-- Each card links to the order page -->
+            <a href="{{ url_for('order') }}" class="link-arrow">Order →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="sec-cta">
+      <a href="{{ url_for('order') }}" class="btn btn-primary">View Full Menu &amp; Order</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ABOUT PREVIEW
+     ============================================================ -->
+<section class="section bg-terracotta-faint">
+  <div class="container about-preview">
+
+    <!-- Visual side (decorative placeholder panels) -->
+    <div class="ap-visual">
+      <div class="ap-main-card">
+        <div class="placeholder-img ph-warm">
+          <span>🫙</span>
+          <p>Our Roastery</p>
+        </div>
+      </div>
+      <div class="ap-small-card">
+        <div class="placeholder-img ph-light">
+          <span>🌿</span>
+          <p>Farm to Cup</p>
+        </div>
+      </div>
+      <div class="ap-badge">Since 2009</div>
+    </div>
+
+    <!-- Text side -->
+    <div class="ap-text">
+      <span class="sec-label">Our Story</span>
+      <h2 class="sec-title">Coffee Brewed with <em>Soul</em></h2>
+      <p>
+        Radha Cafe was born in 2009 from a grandmother's chai recipe and a dream
+        to bring India's rich coffee culture to Mumbai's busy streets. Every cup we serve
+        carries stories — of farmers in Coorg, of spice merchants in Kerala,
+        of mornings that deserve to be savoured.
+      </p>
+      <p>
+        Our café is your pause button — a place where chai takes its time
+        and conversations find their depth.
+      </p>
+      <a href="{{ url_for('about') }}" class="btn btn-outline">Read Our Full Story →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CUSTOMER REVIEWS
+     ============================================================ -->
+<section class="section bg-dark">
+  <div class="container">
+
+    <div class="sec-head">
+      <span class="sec-label" style="color:var(--gold)">Testimonials</span>
+      <h2 class="sec-title" style="color:var(--ivory)">Voices of Our <em>Guests</em></h2>
+    </div>
+
+    <!-- Loop over reviews from app.py -->
+    <div class="reviews-grid">
+      {% for r in reviews %}
+      <div class="review-card">
+        <div class="review-stars">
+          {% for i in range(r.stars) %}★{% endfor %}
+          {% for i in range(5 - r.stars) %}☆{% endfor %}
+        </div>
+        <p class="review-text">"{{ r.text }}"</p>
+        <div class="review-author">
+          <!-- First letter of the name becomes the avatar -->
+          <div class="rev-avatar">{{ r.name[0] }}</div>
+          <div>
+            <strong>{{ r.name }}</strong>
+            <span>{{ r.city }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CALL-TO-ACTION BANNER
+     ============================================================ -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <h2>Come, Sit, Stay a While.</h2>
+    <p>Book a table at Radha Cafe or order your favourite brew online.</p>
+    <div class="cta-btns">
+      <a href="{{ url_for('booking') }}" class="btn btn-primary">Book a Table</a>
+      <a href="{{ url_for('order') }}"   class="btn btn-light">Order Online</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Scroll-reveal: fade cards in as they enter the viewport
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+{% endblock %}

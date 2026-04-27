@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}About Us — Radha Cafe{% endblock %}
+
+{% block content %}
+
+<!-- Page Banner -->
+<section class="page-banner">
+  <div class="pb-inner">
+    <span class="sec-label">Who We Are</span>
+    <h1 class="pb-title">The Story of <em>Radha Cafe</em></h1>
+    <p>A cup of chai, a corner of heritage, a community of coffee lovers.</p>
+  </div>
+</section>
+
+
+<!-- OUR STORY -->
+<section class="section bg-cream">
+  <div class="container two-col">
+
+    <div class="tc-text">
+      <span class="sec-label">How It Began</span>
+      <h2 class="sec-title">A Grandmother's <em>Recipe</em></h2>
+      <p>
+        In 2009, Radha Krishnamurthy opened a tiny 8-seat café in Bandra West with a
+        battered brass vessel, her mother's masala chai recipe, and ₹40,000 in savings.
+        She had one rule: every cup must be made as if someone you love is waiting for it.
+      </p>
+      <p>
+        Sixteen years later, Radha Cafe has grown into three locations across Mumbai —
+        but the brass vessel still brews the morning chai, and the recipe hasn't changed
+        by a single cardamom pod.
+      </p>
+      <p>
+        We source our beans directly from smallholder farms in Coorg, Chikkamagaluru,
+        and the Araku Valley — paying fair prices and visiting every harvest season.
+      </p>
+    </div>
+
+    <div class="tc-visual">
+      <div class="story-tall">
+        <div class="placeholder-img ph-warm">
+          <span style="font-size:3.5rem">👩‍🍳</span>
+          <p>Radha Krishnamurthy, Founder</p>
+        </div>
+      </div>
+      <div class="story-short">
+        <div class="placeholder-img ph-medium">
+          <span style="font-size:2.5rem">🫘</span>
+          <p>Our Beans</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MISSION & VISION -->
+<section class="section bg-terracotta-faint">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-label">What Drives Us</span>
+      <h2 class="sec-title">Mission &amp; <em>Vision</em></h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To serve exceptional Indian coffee and chai in a warm, unhurried space — honouring the farmers who grow the beans and the guests who trust us with their mornings.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon">🌟</div>
+        <h3>Our Vision</h3>
+        <p>To become India's most loved independent café brand — one that champions regional flavours, ethical sourcing, and the art of slowing down over a great cup.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon">💛</div>
+        <h3>Our Values</h3>
+        <p>Warmth in every interaction. Honesty in every ingredient. Respect for the land, the farmer, and the cup. No shortcuts, no compromises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CAFÉ INTERIOR IMAGES -->
+<section class="section bg-cream">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-label">Our Space</span>
+      <h2 class="sec-title">Café <em>Interiors</em></h2>
+      <p class="sec-sub">
+        Designed by Mumbai studio Jugaad Lab — terracotta walls, jute accents,
+        and afternoon light that feels like it belongs.
+      </p>
+    </div>
+    <div class="interior-mosaic">
+      <div class="im-large">
+        <div class="placeholder-img ph-warm"><span style="font-size:4rem">🛋️</span><p>Main Hall</p></div>
+      </div>
+      <div class="im-sm">
+        <div class="placeholder-img ph-medium"><span style="font-size:3rem">☕</span><p>Brew Bar</p></div>
+      </div>
+      <div class="im-sm">
+        <div class="placeholder-img ph-light"><span style="font-size:3rem">🌿</span><p>Garden Nook</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NUMBER STATS -->
+<section class="section bg-dark">
+  <div class="container numbers-row">
+    <div class="nstat"><strong>2009</strong><span>Founded</span></div>
+    <div class="nstat"><strong>3</strong><span>Locations</span></div>
+    <div class="nstat"><strong>18</strong><span>Team Members</span></div>
+    <div class="nstat"><strong>40+</strong><span>Bean Origins</span></div>
+    <div class="nstat"><strong>70K+</strong><span>Cups Served</span></div>
+  </div>
+</section>
+
+
+<section class="cta-banner">
+  <div class="cta-inner">
+    <h2>Visit Us in Person</h2>
+    <p>We'd love to share a cup with you. Book a table or explore our menu.</p>
+    <div class="cta-btns">
+      <a href="{{ url_for('booking') }}" class="btn btn-primary">Book a Table</a>
+      <a href="{{ url_for('contact') }}" class="btn btn-light">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

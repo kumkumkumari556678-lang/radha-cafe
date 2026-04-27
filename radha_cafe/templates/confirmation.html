@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Confirmed — Radha Cafe{% endblock %}
+
+{% block content %}
+
+<section class="confirm-section">
+  <div class="confirm-box">
+
+    <!-- Animated success icon -->
+    <div class="confirm-icon">✅</div>
+
+    <!-- Heading changes depending on order vs booking -->
+    {% if data.type == 'order' %}
+      <h1>Order <em>Confirmed!</em></h1>
+      <p class="confirm-sub">
+        Your coffee is being prepared, <strong>{{ data.name }}</strong>!
+        Updates will be sent to <strong>{{ data.email }}</strong>.
+      </p>
+    {% else %}
+      <h1>Booking <em>Confirmed!</em></h1>
+      <p class="confirm-sub">
+        Your table is reserved, <strong>{{ data.name }}</strong>!
+        We look forward to welcoming you.
+      </p>
+    {% endif %}
+
+
+    <!-- Summary card -->
+    <div class="confirm-card">
+
+      {% if data.type == 'order' %}
+        <!-- ORDER SUMMARY -->
+        <h3 class="confirm-card-title">☕ Order Summary</h3>
+        <div class="confirm-rows">
+          <div class="crow"><span>Name</span>       <span>{{ data.name }}</span></div>
+          <div class="crow"><span>Email</span>      <span>{{ data.email }}</span></div>
+          <div class="crow"><span>Coffee</span>     <span>{{ data.coffee_type }}</span></div>
+          <div class="crow"><span>Quantity</span>   <span>{{ data.quantity }} cup(s)</span></div>
+          <div class="crow"><span>Deliver To</span> <span>{{ data.address }}</span></div>
+          <div class="crow crow-total">
+            <span>Total</span>
+            <span class="confirm-price">{{ data.total }}</span>
+          </div>
+        </div>
+        <div class="confirm-note">
+          <p>🚚 Estimated delivery: <strong>30–45 minutes</strong></p>
+          <p>📞 Updates: <strong>+91 98765 43210</strong></p>
+        </div>
+
+      {% else %}
+        <!-- BOOKING SUMMARY -->
+        <h3 class="confirm-card-title">🪑 Booking Summary</h3>
+        <div class="confirm-rows">
+          <div class="crow"><span>Name</span>   <span>{{ data.name }}</span></div>
+          <div class="crow"><span>Phone</span>  <span>{{ data.phone }}</span></div>
+          <div class="crow"><span>Date</span>   <span>{{ data.date }}</span></div>
+          <div class="crow"><span>Time</span>   <span>{{ data.time }}</span></div>
+          <div class="crow"><span>Guests</span> <span>{{ data.guests }}</span></div>
+        </div>
+        <div class="confirm-note">
+          <p>📍 Location: <strong>42 Heritage Lane, Bandra West, Mumbai</strong></p>
+          <p>⚠️ We hold tables for <strong>15 minutes</strong> past the booking time.</p>
+          <p>📞 To modify: <strong>+91 98765 43210</strong></p>
+        </div>
+      {% endif %}
+
+    </div>
+
+
+    <!-- Action buttons -->
+    <div class="confirm-actions">
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Back to Home</a>
+      {% if data.type == 'order' %}
+        <a href="{{ url_for('order') }}"   class="btn btn-outline">Order Again</a>
+      {% else %}
+        <a href="{{ url_for('booking') }}" class="btn btn-outline">New Booking</a>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

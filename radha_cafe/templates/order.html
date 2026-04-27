@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Order Coffee — Radha Cafe{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+  <div class="pb-inner">
+    <span class="sec-label">Online Ordering</span>
+    <h1 class="pb-title">Order Your <em>Coffee</em></h1>
+    <p>Fresh, hand-crafted brews delivered straight to your door.</p>
+  </div>
+</section>
+
+
+<section class="section bg-cream">
+  <div class="container order-layout">
+
+    <!-- ====================================================
+         ORDER FORM
+         action="/submit_order" → handled by submit_order() in app.py
+         method="POST" → Flask reads request.form data
+         ==================================================== -->
+    <div class="form-panel">
+      <h2 class="form-heading">Place Your <em>Order</em></h2>
+      <p class="form-hint">Fill in the details below and we'll prepare your brew right away.</p>
+
+      <form action="{{ url_for('submit_order') }}" method="POST" class="rc-form" novalidate>
+
+        <!-- Customer Name -->
+        <div class="field-group">
+          <label for="name" class="field-label">Full Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" class="form-input"
+                 placeholder="e.g. Arjun Mehta" required />
+        </div>
+
+        <!-- Email -->
+        <div class="field-group">
+          <label for="email" class="field-label">Email Address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" class="form-input"
+                 placeholder="your@email.com" required />
+        </div>
+
+        <!-- Coffee Type — dropdown with the 4 required options -->
+        <div class="field-group">
+          <label for="coffee_type" class="field-label">Coffee Type <span class="req">*</span></label>
+          <select id="coffee_type" name="coffee_type" class="form-input form-select" required>
+            <option value="" disabled selected>Choose your brew...</option>
+            <option value="Masala Latte">☕ Masala Latte — ₹180</option>
+            <option value="Latte">🥛 Classic Latte — ₹160</option>
+            <option value="Espresso">⚡ Espresso — ₹120</option>
+            <option value="Cappuccino">🫧 Cappuccino — ₹150</option>
+            <option value="Mocha">🍫 Mocha — ₹200</option>
+            <option value="Cold Brew">🧊 Cold Brew Mocha — ₹260</option>
+            <option value="Filter Kaapi">🫗 Filter Kaapi — ₹120</option>
+            <option value="Saffron Cappuccino">✨ Saffron Cappuccino — ₹220</option>
+          </select>
+        </div>
+
+        <!-- Quantity -->
+        <div class="field-group">
+          <label for="quantity" class="field-label">Quantity <span class="req">*</span></label>
+          <input type="number" id="quantity" name="quantity" class="form-input"
+                 min="1" max="20" value="1" required />
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="field-group">
+          <label for="address" class="field-label">Delivery Address <span class="req">*</span></label>
+          <textarea id="address" name="address" class="form-input form-textarea"
+                    placeholder="Enter your full delivery address..." rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Place Order ☕</button>
+
+      </form>
+    </div>
+
+
+    <!-- ====================================================
+         MENU SIDEBAR
+         ==================================================== -->
+    <aside class="order-sidebar">
+      <h3 class="sidebar-title">Our <em>Menu</em></h3>
+
+      <ul class="menu-list">
+        <li><span>☕ Masala Latte</span>       <span>₹180</span></li>
+        <li><span>🥛 Classic Latte</span>      <span>₹160</span></li>
+        <li><span>⚡ Espresso</span>           <span>₹120</span></li>
+        <li><span>🫧 Cappuccino</span>         <span>₹150</span></li>
+        <li><span>🍫 Mocha</span>              <span>₹200</span></li>
+        <li><span>🧊 Cold Brew Mocha</span>    <span>₹260</span></li>
+        <li><span>🫗 Filter Kaapi</span>       <span>₹120</span></li>
+        <li><span>✨ Saffron Cappuccino</span> <span>₹220</span></li>
+      </ul>
+
+      <div class="sidebar-note">
+        <p>🚚 Free delivery on orders above ₹400</p>
+        <p>⏱️ Estimated delivery: 30–45 minutes</p>
+        <p>📞 Help: +91 98765 43210</p>
+      </div>
+
+      <a href="{{ url_for('booking') }}" class="btn btn-outline btn-full" style="margin-top:1.25rem">
+        Or Book a Table →
+      </a>
+    </aside>
+
+  </div>
+</section>
+
+{% endblock %}

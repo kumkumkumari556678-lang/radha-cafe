@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Blog — Radha Cafe{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+  <div class="pb-inner">
+    <span class="sec-label">Stories &amp; Sips</span>
+    <h1 class="pb-title">The <em>Radha</em> Blog</h1>
+    <p>Chai wisdom, brewing guides, and café culture from our kitchen to yours.</p>
+  </div>
+</section>
+
+
+<section class="section bg-cream">
+  <div class="container">
+
+    <!-- Blog card grid — loop over posts from app.py -->
+    <div class="blog-grid">
+      {% for post in posts %}
+      <article class="blog-card">
+
+        <!-- Top image panel (emoji placeholder) -->
+        <div class="blog-img-wrap">
+          <span class="blog-emoji">{{ post.emoji }}</span>
+          <span class="blog-cat">{{ post.category }}</span>
+        </div>
+
+        <div class="blog-body">
+          <!-- Meta line -->
+          <div class="blog-meta">
+            <span>{{ post.date }}</span>
+            <span>·</span>
+            <span>{{ post.read_time }} read</span>
+          </div>
+
+          <h3 class="blog-title">{{ post.title }}</h3>
+          <p class="blog-excerpt">{{ post.excerpt }}</p>
+
+          <div class="blog-foot">
+            <!-- Author avatar -->
+            <div class="blog-author">
+              <div class="author-avatar">{{ post.author[0] }}</div>
+              <span>{{ post.author }}</span>
+            </div>
+            <a href="#" class="link-arrow">Read More →</a>
+          </div>
+        </div>
+
+      </article>
+      {% endfor %}
+    </div>
+
+
+    <!-- Newsletter sign-up box -->
+    <div class="newsletter-box">
+      <h3>🍵 Get Weekly Chai Tips in Your Inbox</h3>
+      <p>Subscribe to The Radha Blog — no spam, just great coffee stories.</p>
+      <div class="nl-row">
+        <input type="email" class="form-input" placeholder="your@email.com" />
+        <button class="btn btn-primary" type="button">Subscribe</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
